@@ -1,0 +1,16 @@
+{
+  "name": "Nhã Các — Đọc Tiểu Thuyết EPUB",
+  "short_name": "Nhã Các",
+  "description": "Website đọc tiểu thuyết EPUB trực tiếp trên trình duyệt với đầy đủ chế độ cuộn, lật trang, giọng đọc TTS và tủ truyện cá nhân.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#231B15",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

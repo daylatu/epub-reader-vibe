@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-lora: var(--font-lora), Georgia, serif;
+  --font-noto-serif: var(--font-noto-serif), Georgia, serif;
+  --font-merriweather: var(--font-merriweather), Georgia, serif;
+  --font-vietnam: var(--font-be-vietnam-pro), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-be-vietnam-pro), system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 113, 108, 0.48);
+}
+
+/* EPUB Rendered Chapter Content */
+.epub-content {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.epub-content p {
+  margin-bottom: var(--reader-para-spacing, 1.15em);
+  text-indent: var(--reader-text-indent, 0em);
+}
+
+.epub-content p:first-of-type {
+  text-indent: 0;
+}
+
+.epub-content h1,
+.epub-content h2,
+.epub-content h3,
+.epub-content h4 {
+  font-weight: 700;
+  line-height: 1.35;
+  margin-top: 1.6em;
+  margin-bottom: 0.8em;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.epub-content h1 {
+  font-size: 1.45em;
+}
+
+.epub-content h2 {
+  font-size: 1.25em;
+}
+
+.epub-content h3 {
+  font-size: 1.12em;
+}
+
+.epub-content blockquote {
+  margin: 1.2em 0;
+  padding: 0.65em 1.1em;
+  border-left: 3px solid var(--reader-accent, #9a5220);
+  background: var(--reader-quote-bg, rgba(154, 82, 32, 0.06));
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+}
+
+.epub-content hr {
+  border: none;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.16;
+  margin: 2em auto;
+  width: 45%;
+}
+
+.epub-content img,
+.epub-content svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.4em auto;
+  border-radius: 8px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.epub-content a[data-epub-href] {
+  color: var(--reader-accent, #9a5220);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.epub-content ul,
+.epub-content ol {
+  margin: 1em 0;
+  padding-left: 1.6em;
+}
+
+.epub-content ul {
+  list-style-type: disc;
+}
+
+.epub-content ol {
+  list-style-type: decimal;
+}
+
+.epub-content li {
+  margin-bottom: 0.45em;
+}
+
+.epub-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2em 0;
+  font-size: 0.92em;
+}
+
+.epub-content th,
+.epub-content td {
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  padding: 0.5em 0.7em;
+}
+
+/* Interactive block hover / active TTS / bookmark highlight */
+.epub-content [data-block-idx] {
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 6px;
+}
+
+.epub-content [data-block-idx].tts-active-block {
+  background-color: var(--reader-tts-bg, rgba(201, 122, 59, 0.16));
+  box-shadow: -6px 0 0 0 var(--reader-tts-bg, rgba(201, 122, 59, 0.16)),
+    6px 0 0 0 var(--reader-tts-bg, rgba(201, 122, 59, 0.16));
+}
+
+.epub-content [data-block-idx].bookmarked-block {
+  box-shadow: -4px 0 0 0 var(--reader-accent, #9a5220);
+  padding-left: 8px;
+}
+
+/* Paginated multi-column specifics */
+.epub-paginated-columns {
+  column-fill: auto;
+}
+
+.epub-paginated-columns p,
+.epub-paginated-columns blockquote {
+  orphans: 2;
+  widows: 2;
+}

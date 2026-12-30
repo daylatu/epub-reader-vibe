@@ -1,4 +1,4 @@
-# Nhã Các — Website Đọc Tiểu Thuyết EPUB
+# Website Đọc Tiểu Thuyết EPUB
 
 Ứng dụng web đọc tiểu thuyết định dạng `.epub` chạy hoàn toàn trên trình duyệt bằng **Next.js + React + Tailwind CSS**, lưu trữ truyện và tiến độ đọc cục bộ qua **IndexedDB** (miễn phí 100%, không cần cấu hình Database hay API key khi deploy lên Vercel).
 

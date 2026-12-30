@@ -400,7 +400,7 @@ export async function importBackupJson(payload: BackupPayload): Promise<{
   restoredBookmarks: number;
 }> {
   if (!payload || payload.app !== "nha-cac-epub" || payload.version !== 1) {
-    throw new Error("Tệp sao lưu JSON không đúng định dạng của Nhã Các.");
+    throw new Error("Tệp sao lưu JSON không đúng định dạng.");
   }
 
   const existingBooks = await getAllBooks();

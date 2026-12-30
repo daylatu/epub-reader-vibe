@@ -47,7 +47,7 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Nhã Các — Tủ Truyện & Trình Đọc EPUB",
+  title: "Tủ Truyện & Trình Đọc EPUB",
   description:
     "Website đọc tiểu thuyết EPUB trên trình duyệt với tủ truyện cá nhân, cuộn chương, lật trang, giọng đọc TTS và sao lưu dữ liệu.",
   manifest: "/manifest.json",

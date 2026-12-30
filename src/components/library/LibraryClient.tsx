@@ -96,13 +96,24 @@ export function LibraryClient() {
   }, [showToast]);
 
   useEffect(() => {
-    try {
-      const savedTheme = localStorage.getItem("nhacac_library_dark");
-      if (savedTheme === "true") setIsDark(true);
-    } catch {
-      // ignore
-    }
-    refreshLibrary();
+    let active = true;
+    const initLibrary = async () => {
+      try {
+        const savedTheme = localStorage.getItem("nhacac_library_dark");
+        if (active && savedTheme === "true") {
+          setIsDark(true);
+        }
+      } catch {
+        // ignore
+      }
+      if (active) {
+        await refreshLibrary();
+      }
+    };
+    void initLibrary();
+    return () => {
+      active = false;
+    };
   }, [refreshLibrary]);
 
   const toggleLibraryTheme = () => {
@@ -208,7 +219,7 @@ export function LibraryClient() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `nha-cac-tien-do-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `tu-truyen-tien-do-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast("success", "Đã xuất tệp sao lưu tiến độ & ghi chú (.json).");
@@ -225,7 +236,7 @@ export function LibraryClient() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `nha-cac-full-backup-${new Date().toISOString().slice(0, 10)}.zip`;
+      a.download = `tu-truyen-full-backup-${new Date().toISOString().slice(0, 10)}.zip`;
       a.click();
       URL.revokeObjectURL(url);
       showToast("success", "Đã xuất toàn bộ tủ truyện và file EPUB (.zip).");
@@ -452,14 +463,14 @@ export function LibraryClient() {
             </div>
             <div>
               <h1 className="font-lora text-xl font-bold tracking-tight">
-                Nhã Các
+                Tủ Truyện EPUB
               </h1>
               <p
                 className={`hidden text-xs sm:block ${
                   isDark ? "text-stone-400" : "text-stone-600"
                 }`}
               >
-                Tủ Truyện &amp; Trình Đọc Tiểu Thuyết EPUB
+                Trình đọc tiểu thuyết cá nhân
               </p>
             </div>
           </div>

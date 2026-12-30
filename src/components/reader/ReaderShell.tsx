@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
   Bookmark,
@@ -59,6 +59,7 @@ interface ReaderShellProps {
 }
 
 export function ReaderShell({ bookId }: ReaderShellProps) {
+  const router = useRouter();
   const searchParams = useSearchParams();
 
   const [book, setBook] = useState<BookMeta | null>(null);
@@ -96,7 +97,9 @@ export function ReaderShell({ bookId }: ReaderShellProps) {
   const latestPageRef = useRef({ page: 0, total: 1 });
   const readingTimeRef = useRef(0);
   const chapterIndexRef = useRef(0);
-  chapterIndexRef.current = chapterIndex;
+  useEffect(() => {
+    chapterIndexRef.current = chapterIndex;
+  }, [chapterIndex]);
 
   // Panels & UI Chrome
   const [barsVisible, setBarsVisible] = useState(true);
@@ -119,6 +122,9 @@ export function ReaderShell({ bookId }: ReaderShellProps) {
   const contentRootRef = useRef<HTMLElement | null>(null);
   const ttsActiveRef = useRef(false);
   const autoAdvanceTtsPendingRef = useRef(false);
+  const speakSegmentRef = useRef<
+    (segIdx: number, segmentsList?: SpeakableSegment[]) => void
+  >(() => {});
 
   const palette = READER_THEMES[settings.theme];
   const fontCss = READER_FONTS[settings.fontFamily].cssValue;
@@ -405,12 +411,12 @@ export function ReaderShell({ bookId }: ReaderShellProps) {
 
       utter.onend = () => {
         if (!ttsActiveRef.current) return;
-        speakSegmentAt(segIdx + 1, list);
+        speakSegmentRef.current(segIdx + 1, list);
       };
       utter.onerror = (ev) => {
         if (ev.error === "interrupted" || ev.error === "canceled") return;
         if (ttsActiveRef.current) {
-          speakSegmentAt(segIdx + 1, list);
+          speakSegmentRef.current(segIdx + 1, list);
         }
       };
 
@@ -427,6 +433,10 @@ export function ReaderShell({ bookId }: ReaderShellProps) {
       stopTts,
     ]
   );
+
+  useEffect(() => {
+    speakSegmentRef.current = speakSegmentAt;
+  }, [speakSegmentAt]);
 
   // Stop TTS on unmount
   useEffect(() => {
@@ -536,6 +546,29 @@ export function ReaderShell({ bookId }: ReaderShellProps) {
     await deleteBookmark(id);
     setBookmarks((prev) => prev.filter((b) => b.id !== id));
   };
+
+  const handleExitReader = useCallback(async () => {
+    stopTts();
+    try {
+      await Promise.race([
+        persistProgress(
+          chapterIndexRef.current,
+          latestRatioRef.current,
+          latestPageRef.current.page,
+          latestPageRef.current.total
+        ),
+        new Promise((resolve) => setTimeout(resolve, 250)),
+      ]);
+    } catch {
+      // ignore save errors so exiting always works
+    }
+    router.push("/");
+    window.setTimeout(() => {
+      if (window.location.pathname !== "/") {
+        window.location.href = new URL("/", window.location.origin).toString();
+      }
+    }, 450);
+  }, [persistProgress, router, stopTts]);
 
   const handleMarkCompleted = async () => {
     if (!book) return;
@@ -672,7 +705,7 @@ export function ReaderShell({ bookId }: ReaderShellProps) {
       style={{ backgroundColor: palette.bg, color: palette.text }}
     >
       {/* Always-visible 2px top progress hairline */}
-      <div className="fixed top-0 right-0 left-0 z-40 h-[2.5px] bg-black/10">
+      <div className="pointer-events-none fixed top-0 right-0 left-0 z-40 h-[2.5px] bg-black/10">
         <div
           className="h-full transition-all duration-300"
           style={{
@@ -693,14 +726,17 @@ export function ReaderShell({ bookId }: ReaderShellProps) {
         }}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:px-5">
-          <div className="flex min-w-0 items-center gap-2">
-            <Link
-              href="/"
-              title="Về Tủ Truyện"
-              className="rounded-xl p-2 transition hover:opacity-75"
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={handleExitReader}
+              title="Thoát về Tủ Truyện"
+              aria-label="Thoát về Tủ Truyện"
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-medium transition hover:bg-black/5 dark:hover:bg-white/10"
             >
-              <ArrowLeft className="h-4 w-4" />
-            </Link>
+              <ArrowLeft className="h-4 w-4 shrink-0" />
+              <span className="hidden sm:inline">Thoát</span>
+            </button>
             <button
               type="button"
               onClick={() => setTocOpen(true)}

@@ -29,13 +29,13 @@ const SAMPLE_CHAPTERS = [
     title: "Chương 1: Ngọn đèn lồng cuối ngõ",
     body: `
       <h1>Chương 1: Ngọn đèn lồng cuối ngõ</h1>
-      <p>Đêm cuối thu, cơn mưa phùn giăng nhẹ trên mái ngói thâm trầm của con phố cổ Tràng An. Dưới ánh đèn đường vàng vọt, hiệu sách Nhã Các vẫn lặng lẽ mở cửa dù đồng hồ đã điểm mười một giờ khuya.</p>
+      <p>Đêm cuối thu, cơn mưa phùn giăng nhẹ trên mái ngói thâm trầm của con phố cổ Tràng An. Dưới ánh đèn đường vàng vọt, hiệu sách cổ vẫn lặng lẽ mở cửa dù đồng hồ đã điểm mười một giờ khuya.</p>
       <p>Lâm Thanh ngồi sau chiếc bàn gỗ lim cũ kỹ, lật giở từng trang giấy ố vàng của một cuốn cổ thư vô danh. Mùi giấy cũ quyện với hương trà ô long nóng tạo nên một thứ yên tĩnh hiếm có giữa lòng thành phố không ngủ.</p>
       <blockquote>"Mỗi cuốn truyện được cất giữ cẩn thận đều mang trong mình một linh hồn riêng. Khi có người đọc thầm tên nhân vật, thế giới trong trang sách liền thức giấc."</blockquote>
       <p>Bỗng nhiên, chiếc chuông đồng treo nơi cửa gỗ khẽ rung lên <em>leng keng</em>. Một cô gái mặc áo choàng màu xanh lam bước vào, trên tay ôm chặt một tập bản thảo bọc vải chàm đã sờn mép.</p>
       <p>— Xin lỗi, tiệm sách giờ này còn nhận tu sửa truyện cũ không? — giọng cô nhẹ như tiếng gió lùa qua rặng trúc.</p>
       <p>Lâm Thanh ngẩng đầu, ánh mắt dừng lại ở dấu ấn mặt trăng khuyết thêu bằng chỉ bạc trên góc vải chàm. Anh khẽ mỉm cười, đặt chén trà xuống:</p>
-      <p>— Chỉ cần là truyện còn người muốn đọc, Nhã Các lúc nào cũng sáng đèn.</p>
+      <p>— Chỉ cần là truyện còn người muốn đọc, tiệm sách lúc nào cũng sáng đèn.</p>
     `,
   },
   {
@@ -115,7 +115,7 @@ export async function createSampleEpubFile(): Promise<File> {
     <dc:title>Đêm Trăng Phố Sách Cổ</dc:title>
     <dc:creator>Lâm Mặc</dc:creator>
     <dc:language>vi</dc:language>
-    <dc:publisher>Nhã Các Demo Press</dc:publisher>
+    <dc:publisher>Demo Press</dc:publisher>
     <dc:description>Truyện ngắn mẫu đi kèm để bạn trải nghiệm ngay các tính năng đọc cuộn dọc, lật trang, mục lục, đánh dấu đoạn, tìm kiếm toàn văn và nghe đọc giọng nói TTS.</dc:description>
     <meta name="cover" content="cover-img"/>
   </metadata>
